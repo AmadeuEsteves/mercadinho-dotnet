@@ -1,0 +1,8 @@
+# Ignora arquivos HTML na barra de linguagens
+*.html linguist-detectable=false
+*.htm linguist-detectable=false
+
+# Ignora pastas comuns do .NET que geram arquivos estáticos/temporários
+wwwroot/** linguist-vendored
+bin/** linguist-vendored
+obj/** linguist-vendored

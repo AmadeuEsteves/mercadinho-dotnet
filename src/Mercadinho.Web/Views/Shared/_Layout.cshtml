@@ -7,39 +7,81 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Mercadinho.Web.styles.css" asp-append-version="true" />
+    
+    <!-- CSS personalizado para as cores da marca -->
+    <style>
+        :root {
+            --brand-blue: #1E2A5A;
+            --brand-green: #10B981;
+        }
+        
+        /* Navbar customizada */
+        .navbar {
+            background-color: var(--brand-blue) !important;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        .nav-link:hover {
+            color: var(--brand-green) !important;
+        }
+        .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        /* Botões primários e de sucesso usando as cores da marca */
+        .btn-primary { background-color: var(--brand-blue); border-color: var(--brand-blue); }
+        .btn-primary:hover { background-color: #151e40; border-color: #151e40; }
+        .btn-success { background-color: var(--brand-green); border-color: var(--brand-green); }
+        .btn-success:hover { background-color: #0d9668; border-color: #0d9668; }
+        
+        /* Textos e detalhes */
+        .text-success { color: var(--brand-green) !important; }
+        .text-primary { color: var(--brand-blue) !important; }
+        
+        /* Barra de destaque do PDV */
+        .nav-pdv {
+            background-color: var(--brand-green);
+            border-radius: 8px;
+            margin-left: 10px;
+            padding: 5px 15px !important;
+            font-weight: bold;
+        }
+        .nav-pdv:hover { background-color: #0d9668; color: white !important; }
+    </style>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark border-bottom mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">🛒 Mercadinho</a>
+                <a class="navbar-brand d-flex align-items-center fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/img/logo.png" alt="Logo Mercadinho" style="background: white; border-radius: 50%; padding: 2px;" />
+                    Mercadinho
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <!-- MENU INÍCIO -->
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Início</a>
-                        </li>
-                        
-                        <!-- MENU DE CLIENTES -->
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Pessoas" asp-action="Index">Clientes / Fornecedores</a>
-                        </li>
-
-                        <!-- MENU DE PRODUTOS -->
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Produtos" asp-action="Index">Produtos</a>
-                        </li>
-
-                        <!-- MENU DE VENDAS (PDV) -->
-                        <li class="nav-item">
-                            <a class="nav-link fw-bold text-success" asp-area="" asp-controller="Vendas" asp-action="PDV">🛒 Frente de Caixa (PDV)</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Início</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Caixas" asp-action="Index">💰 Caixa</a>
+                            <a class="nav-link" asp-area="" asp-controller="Pessoas" asp-action="Index">Clientes / Fornecedores</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Produtos" asp-action="Index">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Caixas" asp-action="Index">💰 Caixa</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link nav-pdv" asp-area="" asp-controller="Vendas" asp-action="PDV">🛒 Frente de Caixa</a>
                         </li>
                     </ul>
                 </div>
@@ -52,9 +94,9 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted mt-5 py-3">
+    <footer class="border-top footer text-muted mt-5 py-3 text-center">
         <div class="container">
-            &copy; 2026 - Mercadinho - Sistema de Gestão
+            &copy; 2026 - Sistema de Gestão de Mercado - Desenvolvido por Amadeu Esteves
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

@@ -1,0 +1,40 @@
+@model IEnumerable<Mercadinho.Domain.Entities.Pessoa>
+
+@{
+    ViewData["Title"] = "Clientes e Fornecedores";
+}
+
+<h1>Cadastro de Pessoas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Novo Cadastro</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Documento</th>
+            <th>Telefone</th>
+            <th>Limite de Crédito</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Nome</td>
+            <td>@item.Documento</td>
+            <td>@item.Telefone</td>
+            <td>@item.LimiteCredito.ToString("C")</td>
+            <td>
+                @if(item.BloqueadoParaFiado) { <span class="badge bg-danger">Bloqueado</span> }
+                else { <span class="badge bg-success">Liberado</span> }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

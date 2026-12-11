@@ -1,0 +1,44 @@
+@model IEnumerable<Mercadinho.Domain.Entities.Produto>
+
+@{
+    ViewData["Title"] = "Produtos";
+}
+
+<h1>Catálogo de Produtos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Novo Produto</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cód. Barras</th>
+            <th>Nome</th>
+            <th>Preço Venda</th>
+            <th>Estoque Atual</th>
+            <th>Estoque Mínimo</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.CodigoBarras</td>
+            <td>@item.Nome</td>
+            <td>@item.PrecoVenda.ToString("C")</td>
+            <td class="@(item.EstoqueAtual <= item.EstoqueMinimo ? "text-danger fw-bold" : "")">
+                @item.EstoqueAtual
+            </td>
+            <td>@item.EstoqueMinimo</td>
+            <td>
+                @if(item.Ativo) { <span class="badge bg-success">Ativo</span> }
+                else { <span class="badge bg-secondary">Inativo</span> }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

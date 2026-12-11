@@ -1,0 +1,116 @@
+@using Mercadinho.Data.Services
+@model CaixaResumoDto
+
+@{
+    ViewData["Title"] = "Fechamento de Caixa";
+}
+
+<h1>🔒 Fechamento de Caixa</h1>
+<hr />
+
+<div class="row">
+    <!-- Coluna 1: Resumo Financeiro e Vendas -->
+    <div class="col-md-7">
+        
+        <!-- Resumo Financeiro -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-dark text-white fw-bold">Resumo do Turno</div>
+            <div class="card-body">
+                <table class="table table-sm mb-0">
+                    <tr>
+                        <td>Fundo de Caixa (Abertura):</td>
+                        <td class="text-end fw-bold">@Model.Sessao.ValorAbertura.ToString("C")</td>
+                    </tr>
+                    <tr>
+                        <td>(+) Vendas em Dinheiro:</td>
+                        <td class="text-end text-success">@Model.Dinheiro.ToString("C")</td>
+                    </tr>
+                    <tr>
+                        <td>(+) Suprimentos:</td>
+                        <td class="text-end text-success">@Model.Suprimentos.ToString("C")</td>
+                    </tr>
+                    <tr>
+                        <td>(-) Sangrias:</td>
+                        <td class="text-end text-danger">@Model.Sangrias.ToString("C")</td>
+                    </tr>
+                    <tr class="table-light border-top border-dark">
+                        <th class="fs-5">Dinheiro Esperado na Gaveta:</th>
+                        <th class="text-end fs-5 text-primary">@Model.DinheiroEsperado.ToString("C")</th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Resumo de Vendas -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-secondary text-white fw-bold">Resumo de Vendas (Não estão na gaveta)</div>
+            <div class="card-body">
+                <table class="table table-sm mb-0 text-muted">
+                    <tr><td>Pix:</td> <td class="text-end">@Model.Pix.ToString("C")</td></tr>
+                    <tr><td>Cartão Débito:</td> <td class="text-end">@Model.Debito.ToString("C")</td></tr>
+                    <tr><td>Cartão Crédito:</td> <td class="text-end">@Model.Credito.ToString("C")</td></tr>
+                    <tr><td>Fiado (A Prazo):</td> <td class="text-end text-danger">@Model.Fiado.ToString("C")</td></tr>
+                    <tr class="fw-bold text-dark border-top mt-2"><td>Total Geral Vendas:</td> <td class="text-end">@Model.TotalVendas.ToString("C")</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coluna 2: Fechamento e Movimentações -->
+    <div class="col-md-5">
+        
+        <!-- Conferência Cega -->
+        <div class="card shadow-sm border-danger mb-3">
+            <div class="card-header bg-danger text-white fw-bold">Conferência Cega</div>
+            <div class="card-body">
+                <p>Conte o dinheiro físico na gaveta e digite o valor total abaixo para encerrar o turno.</p>
+                <form asp-action="ConfirmarFechamento" method="post">
+                    <input type="hidden" name="id" value="@Model.Sessao.Id" />
+                    <div class="input-group mb-3 input-group-lg">
+                        <span class="input-group-text">R$</span>
+                        <input type="number" name="valorFechamento" class="form-control" step="0.01" min="0" required autofocus />
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 fw-bold">Confirmar Fechamento</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Cancelar</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- Histórico de Movimentações -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-dark fw-bold">Movimentações Manuais</div>
+            <div class="card-body p-0">
+                <table class="table table-striped table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">Hora</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th class="text-end pe-3">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var l in Model.Lancamentos)
+                        {
+                            <tr>
+                                <td class="ps-3">@l.Data.ToString("HH:mm")</td>
+                                <td>
+                                    @if(l.Tipo == Mercadinho.Domain.Enums.TipoLancamentoCaixa.Entrada) { <span class="badge bg-success">Suprimento</span> }
+                                    else { <span class="badge bg-danger">Sangria</span> }
+                                </td>
+                                <td>@l.Descricao</td>
+                                <td class="text-end pe-3 @(l.Tipo == Mercadinho.Domain.Enums.TipoLancamentoCaixa.Entrada ? "text-success" : "text-danger")">
+                                    @(l.Tipo == Mercadinho.Domain.Enums.TipoLancamentoCaixa.Entrada ? "+" : "-") @l.Valor.ToString("C")
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.Lancamentos.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-3">Nenhuma sangria ou suprimento registrado.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

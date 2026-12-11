@@ -15,6 +15,8 @@ try
 
     builder.Services.AddScoped<VendaService>();
 
+    builder.Services.AddScoped<CaixaService>();
+
     var app = builder.Build();
 
     // Configure the HTTP request pipeline.

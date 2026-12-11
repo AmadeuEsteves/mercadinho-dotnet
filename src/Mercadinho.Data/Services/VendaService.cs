@@ -20,7 +20,13 @@ public class VendaService
         using var transaction = await _context.Database.BeginTransactionAsync();
 
         try
-        {
+          {
+            // Adicione no início da função RegistrarVendaAsync
+            var caixaAberto = await _context.SessoesCaixa.FirstOrDefaultAsync(c => !c.Fechado);
+            if (caixaAberto == null)
+                throw new Exception("O caixa está fechado. Abra o caixa antes de realizar vendas.");
+
+            venda.SessaoCaixaId = caixaAberto.Id; // Vincula a venda ao caixa aberto
             // 1. Validações Básicas
             if (venda.Itens == null || !venda.Itens.Any())
                 throw new Exception("Não é possível registrar uma venda sem itens.");

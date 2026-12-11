@@ -104,6 +104,9 @@ namespace Mercadinho.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("SessaoCaixaId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Tipo")
                         .HasColumnType("INTEGER");
 
@@ -112,6 +115,8 @@ namespace Mercadinho.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SessaoCaixaId");
 
                     b.ToTable("LancamentosCaixa");
                 });
@@ -216,6 +221,38 @@ namespace Mercadinho.Data.Migrations
                     b.ToTable("Produtos");
                 });
 
+            modelBuilder.Entity("Mercadinho.Domain.Entities.SessaoCaixa", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DataAbertura")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DataFechamento")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Fechado")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("ValorAbertura")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("ValorEsperado")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("ValorFechamento")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SessoesCaixa");
+                });
+
             modelBuilder.Entity("Mercadinho.Domain.Entities.Venda", b =>
                 {
                     b.Property<int>("Id")
@@ -226,6 +263,9 @@ namespace Mercadinho.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<int>("PessoaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SessaoCaixaId")
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("Total")
@@ -243,6 +283,8 @@ namespace Mercadinho.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("PessoaId");
+
+                    b.HasIndex("SessaoCaixaId");
 
                     b.ToTable("Vendas");
                 });
@@ -284,6 +326,17 @@ namespace Mercadinho.Data.Migrations
                     b.Navigation("Venda");
                 });
 
+            modelBuilder.Entity("Mercadinho.Domain.Entities.LancamentoCaixa", b =>
+                {
+                    b.HasOne("Mercadinho.Domain.Entities.SessaoCaixa", "SessaoCaixa")
+                        .WithMany("Lancamentos")
+                        .HasForeignKey("SessaoCaixaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SessaoCaixa");
+                });
+
             modelBuilder.Entity("Mercadinho.Domain.Entities.PagamentoVenda", b =>
                 {
                     b.HasOne("Mercadinho.Domain.Entities.Venda", "Venda")
@@ -303,7 +356,15 @@ namespace Mercadinho.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Mercadinho.Domain.Entities.SessaoCaixa", "SessaoCaixa")
+                        .WithMany()
+                        .HasForeignKey("SessaoCaixaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Pessoa");
+
+                    b.Navigation("SessaoCaixa");
                 });
 
             modelBuilder.Entity("Mercadinho.Domain.Entities.Pessoa", b =>
@@ -311,6 +372,11 @@ namespace Mercadinho.Data.Migrations
                     b.Navigation("ContasFinanceiras");
 
                     b.Navigation("Vendas");
+                });
+
+            modelBuilder.Entity("Mercadinho.Domain.Entities.SessaoCaixa", b =>
+                {
+                    b.Navigation("Lancamentos");
                 });
 
             modelBuilder.Entity("Mercadinho.Domain.Entities.Venda", b =>

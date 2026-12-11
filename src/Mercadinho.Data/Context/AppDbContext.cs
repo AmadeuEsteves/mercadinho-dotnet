@@ -17,13 +17,14 @@ public class AppDbContext : DbContext
     public DbSet<PagamentoVenda> PagamentosVenda { get; set; }
     public DbSet<ContaFinanceira> ContasFinanceiras { get; set; }
     public DbSet<LancamentoCaixa> LancamentosCaixa { get; set; }
+    public DbSet<SessaoCaixa> SessoesCaixa { get; set; } // <-- Nova tabela de Caixa
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
         // ==========================================
-        // CONFIGURAÇÕES FLUENT API
+        // CONFIGURAÇÕES DE PRECISÃO DECIMAL (Fluent API)
         // ==========================================
 
         // Pessoa
@@ -36,7 +37,7 @@ public class AppDbContext : DbContext
             .Property(p => p.PrecoVenda).HasPrecision(18, 2);
         
         modelBuilder.Entity<Produto>()
-            .Property(p => p.EstoqueAtual).HasPrecision(18, 3); // 3 casas para permitir KG fracionado
+            .Property(p => p.EstoqueAtual).HasPrecision(18, 3);
             
         modelBuilder.Entity<Produto>()
             .Property(p => p.EstoqueMinimo).HasPrecision(18, 3);
@@ -69,11 +70,18 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<LancamentoCaixa>()
             .Property(l => l.Valor).HasPrecision(18, 2);
 
+        // SessaoCaixa (Novas propriedades do Controle de Caixa)
+        modelBuilder.Entity<SessaoCaixa>()
+            .Property(s => s.ValorAbertura).HasPrecision(18, 2);
+        modelBuilder.Entity<SessaoCaixa>()
+            .Property(s => s.ValorFechamento).HasPrecision(18, 2);
+        modelBuilder.Entity<SessaoCaixa>()
+            .Property(s => s.ValorEsperado).HasPrecision(18, 2);
+
         // ==========================================
         // CONFIGURAÇÕES DE DELEÇÃO (Cascade vs Restrict)
         // ==========================================
         
-        // Se apagar uma Venda, apaga os itens e pagamentos dela em cascata
         modelBuilder.Entity<Venda>()
             .HasMany(v => v.Itens)
             .WithOne(i => i.Venda)
@@ -84,7 +92,6 @@ public class AppDbContext : DbContext
             .WithOne(p => p.Venda)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Proteção Contábil: Uma Venda NÃO pode ser apagada se já gerou conta a receber
         modelBuilder.Entity<ContaFinanceira>()
             .HasOne(c => c.Venda)
             .WithMany(v => v.ContasGeradas)
@@ -95,14 +102,13 @@ public class AppDbContext : DbContext
         // SEED (DADOS INICIAIS)
         // ==========================================
         
-        // Consumidor Final (Diversos) - Id = 1
         modelBuilder.Entity<Pessoa>().HasData(new Pessoa
         {
             Id = 1,
             Nome = "Diversos (Consumidor Final)",
             Ativo = true,
             LimiteCredito = 0,
-            BloqueadoParaFiado = true // Bloqueado para fiado por padrão
+            BloqueadoParaFiado = true
         });
     }
 }
